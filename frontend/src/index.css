@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --color-saffron: #FF6600;
+  --color-navy: #003087;
+  --color-light-bg: #F8F9FC;
+  --color-card-bg: #FFFFFF;
+  --color-text-dark: #1A1A2E;
+  --color-text-muted: #6B7280;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-slideIn {
+  animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #F8F9FC;
+  color: #1A1A2E;
+}
+
+/* Base custom styles if needed */
+.saffron-gradient {
+  background: linear-gradient(135deg, #FF6600 0%, #FF8533 100%);
+}
+
+.navy-gradient {
+  background: linear-gradient(135deg, #003087 0%, #0044C0 100%);
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #003087 0%, #FF6600 100%);
+}
