@@ -1,59 +1,123 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SkillBridge India 🇮🇳
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+SkillBridge India is a modern, full-stack Skill Development and Job Portal built specifically to support the **Skill India Initiative**. It bridges the gap between skill acquisition and career opportunities for learners across India. 
 
-## About Laravel
+The application features a robust **Laravel 11 API** backend paired with a beautiful, responsive, and interactive **React 18 & Tailwind CSS** frontend.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🚀 Key Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 📖 Learner & Course Portal
+- **Interactive Course Catalog**: Browse, search, and enroll in certified skill courses.
+- **Task Checklist System**: Track lesson-by-lesson progress inside course details. Progress is persisted locally.
+- **Dynamic Certificate Generation**: Unlock and download a verified, beautifully designed completion certificate automatically once all course tasks are 100% completed.
 
-## Learning Laravel
+### 💼 Jobs & Placement Board
+- **Job Listings Directory**: Filter and search through real-world job opportunities by keyword, category, job type (Full-time, Part-time, Remote), and location.
+- **Interactive Application Process**: Apply to jobs with a single click and track your applications in real-time.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 📊 Personalized Dashboard
+- **Progress Tracking**: View enrolled courses, progress bars, and application statuses.
+- **Certificate Center**: View and re-download all earned credentials.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## 🛠 Tech Stack
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Backend
+- **Framework**: Laravel 11
+- **Database**: MySQL
+- **Authentication**: Laravel Sanctum (Token-Based)
+- **API Architecture**: RESTful JSON responses
 
-### Premium Partners
+### Frontend
+- **Framework**: React 18 (Vite)
+- **Styling**: Tailwind CSS, Lucide React (Icons)
+- **State & Routing**: React Router DOM, React Context API (Auth & Toasts)
+- **HTTP Client**: Axios
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+---
 
-## Contributing
+## 📂 Project Structure
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```
+├── app/                  # Laravel Models, Controllers, and Middleware
+├── bootstrap/            # Laravel Bootstrapping configuration
+├── config/               # Application configuration files
+├── database/             # Migrations, Factories, and Seeders
+├── frontend/             # React Vite Application
+│   ├── src/
+│   │   ├── components/   # Reusable UI elements (Navbar, TaskChecklist, ProtectedRoute)
+│   │   ├── pages/        # View Pages (Home, Courses, CourseDetail, Jobs, JobDetail, Dashboard)
+│   │   ├── AuthContext   # Global Auth & Token Management
+│   │   ├── ToastContext  # App-wide Notifications
+│   │   └── main.jsx      # Frontend Entry point
+└── routes/api.php        # API Route declarations
+```
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## ⚙️ Installation & Setup
 
-## Security Vulnerabilities
+### Prerequisites
+- PHP >= 8.2
+- Composer
+- Node.js & npm
+- MySQL Server
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 1. Backend Setup
+1. Clone the repository and navigate to the project directory.
+2. Install PHP dependencies:
+   ```bash
+   composer install
+   ```
+3. Copy the environment configuration:
+   ```bash
+   cp .env.example .env
+   ```
+4. Generate the application key:
+   ```bash
+   php artisan key:generate
+   ```
+5. Configure your database settings in `.env`:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=skillbridge
+   DB_USERNAME=root
+   DB_PASSWORD=your_password
+   ```
+6. Run migrations and seed default courses/jobs:
+   ```bash
+   php artisan migrate --seed
+   ```
+7. Start the local Laravel server:
+   ```bash
+   php artisan serve
+   ```
+   *(Backend will run at `http://localhost:8000`)*
 
-## License
+### 2. Frontend Setup
+1. Navigate to the `frontend` folder:
+   ```bash
+   cd frontend
+   ```
+2. Install Node packages:
+   ```bash
+   npm install
+   ```
+3. Start the Vite development server:
+   ```bash
+   npm run dev
+   ```
+   *(Frontend will run at `http://localhost:5173` or similar local URL)*
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## 🔒 Authentication Flow
+The application uses **Laravel Sanctum** bearer tokens:
+1. Upon successful login or registration, the API issues an `auth_token`.
+2. The frontend stores this token in `localStorage`.
+3. An Axios request interceptor (`frontend/src/api.js`) automatically attaches the token in the `Authorization: Bearer <token>` header for all subsequent API requests.
